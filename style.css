@@ -1,0 +1,108 @@
+/* style.css */
+/* Ini hasil rakitan Figma lu kemaren. Jangan diotak-atik lagi kalau nggak mau berantakan! */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --libra-navy: #2C356E;
+    --libra-primary: #4A5FA8;
+    --libra-secondary: #7FA9E6;
+    --libra-ice: #DFF4FF;
+    --bg-utama: #F8FAFC; 
+    --putih-bersih: #FFFFFF;
+    --teks-judul: #1E293B;
+    --teks-redup: #64748B;
+    --garis-border: #E2E8F0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background-color: var(--bg-utama); color: var(--teks-judul); }
+
+/* --- NAVBAR --- */
+.navbar {
+    height: 80px; padding: 0 24px;
+    background-color: var(--libra-navy);
+    display: flex; justify-content: space-between; align-items: center;
+}
+.logo { font-size: 24px; font-weight: 700; color: var(--putih-bersih); text-decoration: none; letter-spacing: 1px; }
+.btn-return {
+    height: 48px; padding: 0 24px; border-radius: 8px; font-weight: 600; text-decoration: none;
+    background-color: var(--libra-primary); color: var(--putih-bersih);
+    display: flex; align-items: center; transition: 0.3s;
+}
+.btn-return:hover { background-color: var(--libra-secondary); }
+
+/* --- HEADER & SEARCH (Ini yang kemaren lu tanyain!) --- */
+.header-section { text-align: center; margin: 40px 24px; }
+.header-section h1 { font-size: 32px; font-weight: 700; color: var(--libra-navy); margin-bottom: 24px; }
+
+.search-container {
+    position: relative; width: 100%; max-width: 600px; margin: 0 auto;
+}
+.search-icon {
+    position: absolute; left: 24px; top: 50%; transform: translateY(-50%);
+    font-size: 18px; color: var(--teks-redup); pointer-events: none; /* Biar ikonnya nggak ngalangin ketikan */
+}
+.search-bar {
+    width: 100%; height: 56px; border-radius: 28px; border: 1px solid var(--garis-border);
+    padding-left: 56px; padding-right: 24px; font-size: 16px; outline: none; transition: 0.2s;
+}
+.search-bar:focus { border-color: var(--libra-primary); box-shadow: 0 0 0 3px var(--libra-ice); }
+
+/* --- KATEGORI --- */
+.categories { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
+.btn-cat {
+    height: 40px; padding: 0 16px; border-radius: 8px; font-weight: 500; font-size: 14px;
+    background-color: var(--putih-bersih); color: var(--libra-navy); border: 1px solid var(--garis-border); 
+    cursor: pointer; transition: 0.2s;
+}
+.btn-cat.active { background-color: var(--libra-primary); color: var(--putih-bersih); border: none; }
+
+/* --- GRID & KARTU BUKU --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px 24px; }
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+
+.book-card {
+    background: var(--putih-bersih); border-radius: 16px; padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 12px;
+}
+.book-cover { width: 100%; height: 200px; background-color: var(--garis-border); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--teks-redup); }
+.book-badge {
+    background-color: var(--libra-ice); color: var(--libra-primary);
+    padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 500; width: max-content;
+}
+.book-title { font-size: 18px; font-weight: 700; color: var(--libra-navy); line-height: 1.3; }
+.book-author { font-size: 14px; color: var(--teks-redup); margin-bottom: 8px; }
+
+.btn-pinjam {
+    height: 44px; width: 100%; border-radius: 8px; background-color: var(--libra-primary); color: var(--putih-bersih);
+    border: none; font-weight: 600; font-size: 16px; cursor: pointer; transition: 0.2s;
+}
+.btn-pinjam:hover:not(:disabled) { background-color: var(--libra-secondary); }
+.btn-pinjam:disabled { background-color: var(--garis-border); color: var(--teks-redup); cursor: not-allowed; }
+
+/* --- MODAL (POP-UP) --- */
+.modal {
+    display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); 
+    align-items: center; justify-content: center;
+}
+.modal-content {
+    background-color: var(--putih-bersih); padding: 32px; border-radius: 16px;
+    width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.close-btn { color: var(--teks-redup); font-size: 24px; cursor: pointer; line-height: 1; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 14px; }
+.form-group input {
+    width: 100%; padding: 12px; border: 1px solid var(--garis-border); border-radius: 8px; outline: none; font-size: 16px;
+}
+.form-group input:focus { border-color: var(--libra-primary); }
+
+/* --- TABEL PENGEMBALIAN --- */
+.return-card { max-width: 500px; margin: 0 auto 32px auto; background: var(--putih-bersih); padding: 24px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+.return-table { width: 100%; border-collapse: collapse; background: var(--putih-bersih); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+.return-table th, .return-table td { padding: 16px; text-align: left; border-bottom: 1px solid var(--garis-border); }
+.return-table th { background-color: var(--libra-navy); color: var(--putih-bersih); font-weight: 600; }
+.btn-balikin { background-color: #10B981; color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+.btn-balikin:hover { background-color: #059669; }
