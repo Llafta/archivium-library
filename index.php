@@ -1,156 +1,114 @@
-<?php require 'config.php'; ?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LIBRA - Katalog Mandiri</title>
+    <title>ARCHIVIUM  - Independent Library</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f8fafc; }
+        .hero-section { height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200'); background-size: cover; background-position: center; background-attachment: fixed; color: white; padding: 20px; }
+        .hero-content h1 { font-size: 4rem; margin-bottom: 15px; }
+        .hero-content p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 40px; color: #cbd5e1; line-height: 1.6; }
+        .btn-main { background-color: #3b82f6; color: white; padding: 15px 40px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 1.1rem; transition: 0.3s; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4); }
+        .btn-main:hover { background-color: #2563eb; transform: translateY(-3px); }
+        .section-container { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 2.5rem; color: #0f172a; margin-bottom: 50px; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .about-text h2 { font-size: 2rem; color: #0f172a; margin-bottom: 20px; }
+        .about-text p { font-size: 1.1rem; color: #64748b; line-height: 1.8; margin-bottom: 15px; }
+        .about-img { width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); object-fit: cover; height: 400px; }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .step-card { background: white; padding: 40px 30px; border-radius: 15px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid #e2e8f0; }
+        .step-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .step-icon { font-size: 3rem; margin-bottom: 20px; }
+        .step-card h3 { color: #0f172a; margin-bottom: 15px; }
+        .step-card p { color: #64748b; line-height: 1.6; }
+        .rules-section { background-color: #0f172a; color: white; padding: 60px 5%; text-align: center; margin-top: 50px; }
+        .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 1000px; margin: 40px auto 0; }
+        .rule-item { padding: 20px; }
+        .rule-item h4 { font-size: 1.2rem; color: #3b82f6; margin-bottom: 10px; }
+    </style>
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar">
-        <a href="index.php" class="brand-wrapper">
+    <nav class="navbar" style="position: sticky; top: 0; z-index: 100;">
+        <a href="index.php" style="display: flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer;">
+            <img src="IMG/Logo.png" alt="Logo ARCHIVIUM" style="height: 45px; width: auto; object-fit: contain;">
             
-            <div class="brand-icon-box">
-                <img src="logo_lu_nanti_disini.png" alt="Logo" id="myLogo">
-            </div>
-
-            <div class="brand-text">
-                <span class="brand-title">LIBRA</span>
-                <span class="brand-subtitle">PERPUSTAKAAN MANDIRI</span>
+            <div style="font-weight: bold; font-size: 1.3rem; color: white; text-align: left; line-height: 1.2;">
+                ARCHIVIUM  <span style="font-weight: 400; font-size: 0.85rem; color: #DFF4FF; display: block;">INDEPENDENT LIBRARY</span>
             </div>
         </a>
-
-        <a href="return.php" class="btn-return">Kembalikan Buku</a>
     </nav>
-
-    <!-- Header & Search -->
-    <div class="header-section">
-        <h1>Katalog Buku Perpustakaan</h1>
-        <div class="search-container">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" class="search-bar" placeholder="Cari judul buku atau penulis...">
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1>Library Management System</h1>
+            <p>Browse available collections, borrow books online, and manage returns in one place.</p>
+            <a href="borrow.php" class="btn-main">Start Borrowing</a>
         </div>
-        
-        <div class="categories">
-            <button class="btn-cat active">Semua</button>
-            <button class="btn-cat">Linear Algebra</button>
-            <button class="btn-cat">Web App Dev</button>
-            <button class="btn-cat">Comp Architecture</button>
-            <button class="btn-cat">Database System</button>
-            <button class="btn-cat">OOP & Visual Prog</button>
-            <button class="btn-cat">Economic Survival</button>
+    </header>
+    <section class="section-container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2>More Than Just a Library</h2>
+                <p>Welcome to ARCHIVIUM  Independent Library. We are dedicated to providing students and researchers with a quiet, resourceful, and comprehensive environment. </p>
+                <p>Our library system is now fully digitized! You no longer need to wait in long queues. Simply browse our catalog online, checkout your desired books, and pick them up at the front desk using your Student ID.</p>
+                <ul style="color: #64748b; line-height: 1.8; margin-top: 20px; padding-left: 20px;">
+                    <li>📚 Over 50,000 collections of books</li>
+                    <li>⚡ Fast and seamless online checkout</li>
+                    <li>🛋️ Comfortable reading and study lounges</li>
+                </ul>
+            </div>
+            <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=800" alt="Library Interior" class="about-img">
         </div>
-    </div>
-
-    <main class="container">
-        <div class="book-grid">
-            
-            <div class="book-card">
-                <div class="book-cover" style="background-color: #E2E8F0; font-size: 40px;">🧮</div>
-                <span class="book-badge">Linear Algebra</span>
-                <h3 class="book-title">Aljabar Linear Elementer & Matriks</h3>
-                <p class="book-author">Howard Anton • Stok: 5</p>
-                <button class="btn-pinjam" onclick="openModal(1, 'Aljabar Linear Elementer & Matriks')">PINJAM BUKU</button>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover" style="background-color: #E2E8F0; font-size: 40px;">🌐</div>
-                <span class="book-badge">Web App Dev</span>
-                <h3 class="book-title">Mastering Native PHP & MySQL</h3>
-                <p class="book-author">Luke Welling • Stok: 3</p>
-                <button class="btn-pinjam" onclick="openModal(2, 'Mastering Native PHP & MySQL')">PINJAM BUKU</button>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover" style="background-color: #E2E8F0; font-size: 40px;">💻</div>
-                <span class="book-badge">Comp Architecture</span>
-                <h3 class="book-title">Arsitektur Komputer Modern</h3>
-                <p class="book-author">William Stallings • Stok: 0</p>
-                <button class="btn-pinjam" disabled>STOK HABIS</button>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover" style="background-color: #E2E8F0; font-size: 40px;">🗄️</div>
-                <span class="book-badge">Database System</span>
-                <h3 class="book-title">Database System Concepts (Silberschatz)</h3>
-                <p class="book-author">Abraham S. • Stok: 2</p>
-                <button class="btn-pinjam" onclick="openModal(4, 'Database System Concepts')">PINJAM BUKU</button>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover" style="background-color: #E2E8F0; font-size: 40px;">🎮</div>
-                <span class="book-badge">OOP & Visual Prog</span>
-                <h3 class="book-title">Pemrograman C# untuk Pemula & Unity</h3>
-                <p class="book-author">Budi Raharjo • Stok: 7</p>
-                <button class="btn-pinjam" onclick="openModal(5, 'Pemrograman C# untuk Pemula')">PINJAM BUKU</button>
-            </div>
-
-            <div class="book-card">
-                <div class="book-cover" style="background-color: #E2E8F0; font-size: 40px;">📈</div>
-                <span class="book-badge">Economic Survival</span>
-                <h3 class="book-title">Gen-AI & Persiapan Magang Anak IT</h3>
-                <p class="book-author">PresUniv Press • Stok: 10</p>
-                <button class="btn-pinjam" onclick="openModal(6, 'Gen-AI & Persiapan Magang Anak IT')">PINJAM BUKU</button>
+    </section>
+    <section class="section-container" style="padding-top: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px;">
+            <div>
+                <h2 style="font-size: 2.5rem; color: #0f172a; margin: 0;">✨ New Arrivals</h2>
+                <p style="color: #64748b; margin-top: 10px; font-size: 1.1rem;">Check out the latest additions to our library collection.</p>
             </div>
         </div>
-    </main>
-
-    <!-- Rak Buku -->
-    <main class="container">
-        <div class="book-grid">
-            <?php
-            // Ambil semua buku dari database lu
-            $query = mysqli_query($conn, "SELECT * FROM books ORDER BY title ASC");
-            while ($row = mysqli_fetch_assoc($query)) {
-                $isKosong = ($row['stock'] <= 0);
-            ?>
-            <div class="book-card">
-                <div class="book-cover">
-                    <span>📚 Cover Buku</span>
-                </div>
-                <span class="book-badge"><?= htmlspecialchars($row['category']) ?></span>
-                <h3 class="book-title"><?= htmlspecialchars($row['title']) ?></h3>
-                <p class="book-author"><?= htmlspecialchars($row['author']) ?> • Stok: <?= $row['stock'] ?></p>
-                
-                <?php if($isKosong): ?>
-                    <button class="btn-pinjam" disabled>STOK HABIS</button>
-                <?php else: ?>
-                    <!-- Kirim ID dan Judul ke JS buat nampilin Modal -->
-                    <button class="btn-pinjam" onclick="openModal(<?= $row['book_id'] ?>, '<?= addslashes($row['title']) ?>')">PINJAM BUKU</button>
-                <?php endif; ?>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px;">
+            <div style="background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; transition: 0.3s; cursor: pointer;" onclick="window.location.href='borrow.php'">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500" alt="New Book" style="width: 100%; height: 260px; object-fit: cover; border-radius: 10px; margin-bottom: 15px;">
+                <span style="background: #dbeafe; color: #1e40af; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">Tech & Computer</span>
+                <h4 style="margin: 15px 0 5px; color: #0f172a; font-size: 1.2rem;">Algorithms & Data</h4>
+                <p style="margin: 0; color: #64748b; font-size: 0.95rem;">Thomas H. Cormen</p>
             </div>
-            <?php } ?>
-        </div>
-    </main>
-
-    <!-- Modal Kiosk Peminjaman -->
-    <div id="checkoutModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 style="color: var(--libra-navy);">Detail Peminjaman</h2>
-                <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div style="background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; transition: 0.3s; cursor: pointer;" onclick="window.location.href='borrow.php'">
+                <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=500" alt="New Book" style="width: 100%; height: 260px; object-fit: cover; border-radius: 10px; margin-bottom: 15px;">
+                <span style="background: #fce7f3; color: #be185d; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">Math & Science</span>
+                <h4 style="margin: 15px 0 5px; color: #0f172a; font-size: 1.2rem;">Calculus Early</h4>
+                <p style="margin: 0; color: #64748b; font-size: 0.95rem;">James Stewart</p>
             </div>
-            
-            <p style="color: var(--teks-redup); margin-bottom: 8px;">Anda akan meminjam:</p>
-            <h3 id="modalBookTitle" style="color: var(--libra-primary); margin-bottom: 24px;"></h3>
-            
-            <form id="pinjamForm">
-                <input type="hidden" name="book_id" id="modalBookId">
-                <div class="form-group">
-                    <label>NIM / ID Mahasiswa</label>
-                    <input type="text" name="student_id" required placeholder="Contoh: 1130021">
-                </div>
-                <div class="form-group">
-                    <label>Nama Lengkap</label>
-                    <input type="text" name="full_name" required placeholder="Sesuai KTP woy!">
-                </div>
-                <button type="submit" class="btn-pinjam" style="margin-top: 16px;">Proses Peminjaman</button>
-            </form>
+            <div style="background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; transition: 0.3s; cursor: pointer;" onclick="window.location.href='borrow.php'">
+                <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500" alt="New Book" style="width: 100%; height: 260px; object-fit: cover; border-radius: 10px; margin-bottom: 15px;">
+                <span style="background: #fef08a; color: #854d0e; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">Literature</span>
+                <h4 style="margin: 15px 0 5px; color: #0f172a; font-size: 1.2rem;">The Great Gatsby</h4>
+                <p style="margin: 0; color: #64748b; font-size: 0.95rem;">F. Scott Fitzgerald</p>
+            </div>
         </div>
-    </div>
-
-    <script src="script.js"></script>
+    </section>
+    <section class="section-container" style="background-color: #f1f5f9; border-radius: 30px; padding-top: 60px; padding-bottom: 60px;">
+        <h2 class="section-title">How to Borrow a Book?</h2>
+        <div class="steps-grid">
+            <div class="step-card"><div class="step-icon">🔍</div><h3>1. Find Your Book</h3><p>Search our catalog by title or category.</p></div>
+            <div class="step-card"><div class="step-icon">🖱️</div><h3>2. Click to Checkout</h3><p>Fill in your Student ID (NIM) and Full Name.</p></div>
+            <div class="step-card"><div class="step-icon">📅</div><h3>3. Pick Up & Read</h3><p>Your book is registered instantly. You have 14 days.</p></div>
+            <div class="step-card"><div class="step-icon">🔄</div><h3>4. Return on Time</h3><p>Use the 'Return Book' feature to clear your record.</p></div>
+        </div>
+    </section>
+    <section class="rules-section">
+        <h2>Important Guidelines</h2>
+        <div class="rules-grid">
+            <div class="rule-item"><h4>⏳ Limit</h4><p style="color: #cbd5e1;">Max 3 books per student.</p></div>
+            <div class="rule-item"><h4>⏱️ Duration</h4><p style="color: #cbd5e1;">Standard time is exactly 14 days.</p></div>
+            <div class="rule-item"><h4>⚠️ Late Returns</h4><p style="color: #cbd5e1;">Subject to fine or suspension.</p></div>
+        </div>
+    </section>
+    <footer style="text-align: center; padding: 30px; color: #64748b; background-color: #f8fafc; border-top: 1px solid #e2e8f0;">
+        &copy; 2026 ARCHIVIUM  Independent Library.<br><span style="font-size: 0.8rem; margin-top: 10px; display: inline-block;">Jl. Main Street No. 45, University District</span>
+    </footer>
 </body>
 </html>

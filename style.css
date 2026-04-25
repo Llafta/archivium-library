@@ -1,108 +1,150 @@
-/* style.css */
-/* Ini hasil rakitan Figma lu kemaren. Jangan diotak-atik lagi kalau nggak mau berantakan! */
+/* --- style.css --- */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-:root {
-    --libra-navy: #2C356E;
-    --libra-primary: #4A5FA8;
-    --libra-secondary: #7FA9E6;
-    --libra-ice: #DFF4FF;
-    --bg-utama: #F8FAFC; 
-    --putih-bersih: #FFFFFF;
-    --teks-judul: #1E293B;
-    --teks-redup: #64748B;
-    --garis-border: #E2E8F0;
-}
-
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-body { background-color: var(--bg-utama); color: var(--teks-judul); }
+body { background-color: #f8fafc; color: #1e293b; }
 
-/* --- NAVBAR --- */
-.navbar {
-    height: 80px; padding: 0 24px;
-    background-color: var(--libra-navy);
-    display: flex; justify-content: space-between; align-items: center;
-}
-.logo { font-size: 24px; font-weight: 700; color: var(--putih-bersih); text-decoration: none; letter-spacing: 1px; }
-.btn-return {
-    height: 48px; padding: 0 24px; border-radius: 8px; font-weight: 600; text-decoration: none;
-    background-color: var(--libra-primary); color: var(--putih-bersih);
-    display: flex; align-items: center; transition: 0.3s;
-}
-.btn-return:hover { background-color: var(--libra-secondary); }
+/* 1. Global Navbar (Using Darkest Navy: #2C356E) */
+.navbar { background-color: #2C356E; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; color: white; }
+.logo-area { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 1.2rem; }
 
-/* --- HEADER & SEARCH (Ini yang kemaren lu tanyain!) --- */
-.header-section { text-align: center; margin: 40px 24px; }
-.header-section h1 { font-size: 32px; font-weight: 700; color: var(--libra-navy); margin-bottom: 24px; }
+/* Navbar Buttons (Using Medium Blue: #7FA9E6 & Lightest: #DFF4FF) */
+.btn-nav { background-color: #7FA9E6; color: #2C356E; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+.btn-nav:hover { background-color: #DFF4FF; color: #2C356E; }
 
-.search-container {
-    position: relative; width: 100%; max-width: 600px; margin: 0 auto;
-}
-.search-icon {
-    position: absolute; left: 24px; top: 50%; transform: translateY(-50%);
-    font-size: 18px; color: var(--teks-redup); pointer-events: none; /* Biar ikonnya nggak ngalangin ketikan */
-}
-.search-bar {
-    width: 100%; height: 56px; border-radius: 28px; border: 1px solid var(--garis-border);
-    padding-left: 56px; padding-right: 24px; font-size: 16px; outline: none; transition: 0.2s;
-}
-.search-bar:focus { border-color: var(--libra-primary); box-shadow: 0 0 0 3px var(--libra-ice); }
+/* Main Container */
+.container { padding: 40px 5%; max-width: 1200px; margin: 0 auto; }
+.header-title { margin-bottom: 20px; }
+.header-title h1 { font-size: 1.8rem; margin-bottom: 5px; color: #2C356E; }
+.header-title p { color: #64748b; font-size: 0.95rem; }
 
-/* --- KATEGORI --- */
-.categories { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
-.btn-cat {
-    height: 40px; padding: 0 16px; border-radius: 8px; font-weight: 500; font-size: 14px;
-    background-color: var(--putih-bersih); color: var(--libra-navy); border: 1px solid var(--garis-border); 
-    cursor: pointer; transition: 0.2s;
-}
-.btn-cat.active { background-color: var(--libra-primary); color: var(--putih-bersih); border: none; }
+/* 2. Search & Filters (Using Primary Accent: #4A5FA8) */
+.search-bar { width: 100%; padding: 15px 20px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 1rem; margin-bottom: 20px; outline: none; transition: 0.3s; }
+.search-bar:focus { border-color: #4A5FA8; box-shadow: 0 0 0 3px rgba(74, 95, 168, 0.2); }
+.filters { display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+.filter-btn { padding: 8px 16px; border: 1px solid #e2e8f0; border-radius: 20px; background: white; cursor: pointer; font-size: 0.9rem; transition: 0.3s; color: #2C356E; }
+.filter-btn.active, .filter-btn:hover { background: #4A5FA8; color: white; border-color: #4A5FA8; }
 
-/* --- GRID & KARTU BUKU --- */
-.container { max-width: 1200px; margin: 0 auto; padding: 0 24px 40px 24px; }
-.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
-
+/* 3. Book Grid & Cards */
+.book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
 .book-card {
-    background: var(--putih-bersih); border-radius: 16px; padding: 20px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 12px;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border-radius: 10px 14px 14px 10px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #dbe4ee;
+    box-shadow:
+        0 10px 20px rgba(15, 23, 42, 0.08),
+        0 2px 6px rgba(15, 23, 42, 0.06);
 }
-.book-cover { width: 100%; height: 200px; background-color: var(--garis-border); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--teks-redup); }
-.book-badge {
-    background-color: var(--libra-ice); color: var(--libra-primary);
-    padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 500; width: max-content;
+.book-card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 18px 28px rgba(15, 23, 42, 0.14),
+        0 6px 12px rgba(15, 23, 42, 0.10);
 }
-.book-title { font-size: 18px; font-weight: 700; color: var(--libra-navy); line-height: 1.3; }
-.book-author { font-size: 14px; color: var(--teks-redup); margin-bottom: 8px; }
+.book-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 9px;
+    background: linear-gradient(to right, #d4dde8, #eff4f9);
+    border-right: 1px solid #cbd5e1;
+    z-index: 2;
+}
+.book-card::after {
+    content: "";
+    position: absolute;
+    left: 9px;
+    right: 0;
+    bottom: 0;
+    height: 9px;
+    background: linear-gradient(to top, #e2e8f0, #f8fafc);
+    border-top: 1px solid #dbe4ee;
+    z-index: 1;
+}
+.book-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #cbd5e1;
+    border-radius: 0 12px 0 0;
+}
+.book-info { padding: 20px 20px 24px 26px; }
 
-.btn-pinjam {
-    height: 44px; width: 100%; border-radius: 8px; background-color: var(--libra-primary); color: var(--putih-bersih);
-    border: none; font-weight: 600; font-size: 16px; cursor: pointer; transition: 0.2s;
-}
-.btn-pinjam:hover:not(:disabled) { background-color: var(--libra-secondary); }
-.btn-pinjam:disabled { background-color: var(--garis-border); color: var(--teks-redup); cursor: not-allowed; }
+/* Badges (Using Lightest Blue: #DFF4FF with Dark Navy text) */
+.badge { display: inline-block; padding: 4px 10px; background: #DFF4FF; color: #2C356E; border-radius: 6px; font-size: 0.75rem; font-weight: 600; margin-bottom: 10px; }
+.book-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; color: #2C356E; }
+.book-author { color: #64748b; font-size: 0.85rem; margin-bottom: 10px; }
+.book-desc { color: #475569; font-size: 0.85rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* --- MODAL (POP-UP) --- */
-.modal {
-    display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%;
-    background-color: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); 
-    align-items: center; justify-content: center;
-}
-.modal-content {
-    background-color: var(--putih-bersih); padding: 32px; border-radius: 16px;
-    width: 100%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-}
-.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.close-btn { color: var(--teks-redup); font-size: 24px; cursor: pointer; line-height: 1; }
-.form-group { margin-bottom: 16px; }
-.form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 14px; }
-.form-group input {
-    width: 100%; padding: 12px; border: 1px solid var(--garis-border); border-radius: 8px; outline: none; font-size: 16px;
-}
-.form-group input:focus { border-color: var(--libra-primary); }
+/* 4. Checkout Modal Elements */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(44, 53, 110, 0.8); display: none; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background: white; width: 90%; max-width: 500px; border-radius: 16px; overflow: hidden; animation: slideUp 0.3s ease; }
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
-/* --- TABEL PENGEMBALIAN --- */
-.return-card { max-width: 500px; margin: 0 auto 32px auto; background: var(--putih-bersih); padding: 24px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-.return-table { width: 100%; border-collapse: collapse; background: var(--putih-bersih); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-.return-table th, .return-table td { padding: 16px; text-align: left; border-bottom: 1px solid var(--garis-border); }
-.return-table th { background-color: var(--libra-navy); color: var(--putih-bersih); font-weight: 600; }
-.btn-balikin { background-color: #10B981; color: white; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.2s; }
-.btn-balikin:hover { background-color: #059669; }
+.modal-header { background: #2C356E; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+.close-btn { background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; }
+.modal-body { padding: 20px; }
+.modal-book-detail { display: flex; gap: 15px; background: #f8fafc; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #e2e8f0; }
+.modal-book-img { width: 60px; height: 80px; object-fit: cover; border-radius: 6px; }
+
+.date-row { display: flex; gap: 10px; margin-bottom: 20px; }
+.date-box { flex: 1; padding: 12px; border-radius: 10px; font-size: 0.85rem; }
+.date-box.pinjam { background: #DFF4FF; color: #2C356E; }
+.date-box.kembali { background: #fffbeb; color: #92400e; }
+.date-box strong { display: block; font-size: 0.95rem; margin-top: 5px; }
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: #475569; }
+.form-group input { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; }
+
+/* Primary Button Action */
+.btn-submit { width: 100%; background: #4A5FA8; color: white; border: none; padding: 14px; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+.btn-submit:hover { background: #2C356E; }
+
+/* 5. Return Page Elements */
+.return-card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; margin-bottom: 20px; }
+.input-group { display: flex; gap: 10px; }
+.input-group input { flex: 1; padding: 15px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 1rem; outline: none; }
+.btn-search { background: #4A5FA8; color: white; border: none; padding: 0 30px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+.btn-search:hover { background: #2C356E; }
+.empty-state { text-align: center; padding: 60px 20px; background: white; border-radius: 16px; border: 2px dashed #e2e8f0; }
+.icon-circle { width: 80px; height: 80px; background: #DFF4FF; color: #4A5FA8; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2rem; margin: 0 auto 20px; }
+
+/* =========================================
+   6. LANDING PAGE SPECIFIC STYLES 
+   ========================================= */
+.hero-section { 
+    height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; 
+    background: linear-gradient(rgba(44, 53, 110, 0.8), rgba(44, 53, 110, 0.95)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1200'); 
+    background-size: cover; background-position: center; background-attachment: fixed; color: white; padding: 20px; 
+}
+.hero-content h1 { font-size: 4rem; margin-bottom: 15px; }
+.hero-content p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 40px; color: #DFF4FF; line-height: 1.6; }
+.btn-main { background-color: #4A5FA8; color: white; padding: 15px 40px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 1.1rem; transition: 0.3s; box-shadow: 0 4px 15px rgba(74, 95, 168, 0.4); }
+.btn-main:hover { background-color: #2C356E; transform: translateY(-3px); }
+
+.section-container { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
+.section-title { text-align: center; font-size: 2.5rem; color: #2C356E; margin-bottom: 50px; }
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.about-text h2 { font-size: 2rem; color: #2C356E; margin-bottom: 20px; }
+.about-text p { font-size: 1.1rem; color: #64748b; line-height: 1.8; margin-bottom: 15px; }
+.about-img { width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(44, 53, 110, 0.15); object-fit: cover; height: 400px; }
+
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+.step-card { background: white; padding: 40px 30px; border-radius: 15px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid #e2e8f0; }
+.step-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(44, 53, 110, 0.15); }
+.step-icon { font-size: 3rem; margin-bottom: 20px; }
+.step-card h3 { color: #2C356E; margin-bottom: 15px; }
+.step-card p { color: #64748b; line-height: 1.6; }
+
+.rules-section { background-color: #2C356E; color: white; padding: 60px 5%; text-align: center; margin-top: 50px; }
+.rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 1000px; margin: 40px auto 0; }
+.rule-item { padding: 20px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; }
+.rule-item h4 { font-size: 1.2rem; color: #7FA9E6; margin-bottom: 10px; }
