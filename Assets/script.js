@@ -41,8 +41,8 @@ if(bookContainer && typeof books !== 'undefined') {
                     <span class="badge">${book.category || 'Uncategorized'}</span>
                     <h3 class="book-title">${book.title}</h3>
                     <p class="book-author">${book.author}</p>
-                    <p style="font-size: 0.85rem; color: #475569; margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.5;">
-                        ${book.description}
+                    <p style="font-size: 0.85rem; color: #64748b; margin-top: 10px;">
+                        ${book.stock_info}
                     </p>
                 </div>
             `;
@@ -114,7 +114,7 @@ function openModal(book) {
     document.getElementById('modalAuthor').innerText = book.author;
     document.getElementById('modalCategory').innerText = book.category || 'Uncategorized';
     document.getElementById('modalImg').src = book.img;
-    document.getElementById('modalDescription').innerText = book.description;
+    document.getElementById('modalDescription').innerText = book.stock_info || 'Stock information is not available.';
     
     // Save ID for PHP
     selectedBookId = book.id;
